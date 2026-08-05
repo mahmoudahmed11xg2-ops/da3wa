@@ -1,16 +1,624 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- # تعديل هنا: عنوان الصفحة -->
     <title>حفل زفاف إيمان وكريم</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN for zero-build static hosting (e.g. GitHub Pages) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body className="relative min-h-screen text-right dir-rtl selection:bg-[var(--gold)] selection:text-[#581c23]">
+    <!-- Custom Cursor -->
+    <div id="cursor" aria-hidden="true" class="hidden md:block">
+      <div id="cursor-dot"></div>
+      <div id="cursor-ring"></div>
+    </div>
+
+    <!-- Falling Petals Canvas -->
+    <canvas id="petals" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+    <!-- Invitation Envelope -->
+    <div id="einvite-envelope" role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+      <div class="envw-paper" aria-hidden="true">
+        <div class="envw-flap envw-bottom"></div>
+        <div class="envw-flap envw-left"></div>
+        <div class="envw-flap envw-right"></div>
+        <div class="envw-flap envw-top"></div>
+        <div class="envw-seal">
+          <!-- # تعديل هنا: الحروف الأولى من اسم العروسين على ختم الشمع -->
+          <span class="envw-letters" aria-hidden="true">
+            إ<span class="envw-amp">و</span>ك
+          </span>
+        </div>
+        <div class="envw-pulse"></div>
+      </div>
+      <div class="env-hint">
+        <!-- # تعديل هنا: النص أسفل الظرف -->
+        اضغط لفتح الدعوة
+        <span class="env-subhint">Click to Open</span>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="einvite-nav fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-16 py-5 transition-all duration-500 bg-transparent">
+      <a href="#top" class="nav-monogram text-2xl font-light tracking-widest text-[var(--gold)] transition-all duration-400 opacity-90" aria-label="حفل زفاف إيمان وكريم">
+        <!-- # تعديل هنا: الرمز في أعلى الشاشة -->
+        إ<span class="mono-amp text-[0.7em] mx-1">و</span>ك
+      </a>
+
+      <div class="lang-switcher flex items-center border border-[var(--gold)]/40 rounded overflow-hidden">
+        <button type="button" class="lang-btn text-xs tracking-widest px-3 py-1.5 transition-colors text-white hover:bg-white/10">
+          EN
+        </button>
+        <div class="w-[1px] h-4 bg-[var(--gold)]/40"></div>
+        <button type="button" class="lang-btn text-xs tracking-widest px-3 py-1.5 transition-colors bg-[var(--gold)] text-[#581c23] font-medium">
+          ع
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="top" class="relative z-10">
+      <!-- HERO SECTION -->
+      <section data-einvite-section="hero" class="ev-hero relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+        <div class="hero-bg"></div>
+        <div class="hero-dust" aria-hidden="true"></div>
+
+        <!-- Floating Hearts Animation -->
+        <div class="ev-hearts" aria-hidden="true">
+          <span class="ev-heart" style="--x: 6%; --s: 0.9; --t: 13s; --d: 0s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="ev-heart" style="--x: 15%; --s: 0.65; --t: 16s; --d: 3s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="ev-heart" style="--x: 24%; --s: 1.15; --t: 12s; --d: 6s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="ev-heart" style="--x: 43%; --s: 1; --t: 14s; --d: 8s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="ev-heart" style="--x: 61%; --s: 1.2; --t: 12s; --d: 10s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="ev-heart" style="--x: 79%; --s: 1.05; --t: 13s; --d: 7s">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto my-auto py-12 flex flex-col items-center justify-center">
+          <!-- # تعديل هنا: العبارة الترحيبية -->
+          <p class="hero-subtitle text-lg md:text-xl tracking-widest text-[var(--cream-text)] uppercase mb-6 font-light">
+            يتشرفان بدعوتكم لحضور حفل زفافهما
+          </p>
+
+          <!-- # تعديل هنا: أسماء العروسين -->
+          <h1 class="hero-names text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] font-light text-white leading-tight my-4">
+            إيمان وكريم
+          </h1>
+
+          <div class="hero-divider w-32 h-[1px] bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent my-6 opacity-80"></div>
+
+          <!-- # تعديل هنا: تاريخ الزفاف -->
+          <p class="hero-date-tag text-lg md:text-xl tracking-[0.3em] text-[var(--gold)] font-medium uppercase">
+            15/01/2027
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="scrollToNextSection('families')"
+          class="hero-scroll-hint ev-scroll-btn absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[var(--gold)] hover:text-[var(--gold-light)] transition-colors cursor-pointer"
+          aria-label="اسحب للتفاصيل"
+        >
+          <span class="text-sm tracking-widest font-light">اسحب للتفاصيل</span>
+          <span class="ev-chevs flex flex-col items-center" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+        </button>
+      </section>
+
+      <!-- FAMILIES SECTION -->
+      <div class="ev-scheme ev-scheme--secondary bg-[#EDE5D8] py-24 px-6 text-[#581c23]">
+        <section data-einvite-section="families" class="ev-families max-w-5xl mx-auto text-center">
+          <div class="families-header mb-14">
+            <p class="section-label text-sm tracking-[0.3em] uppercase text-[#9c7444] mb-3">
+              بكل الحب
+            </p>
+            <h2 class="section-title text-4xl md:text-5xl font-light text-[#581c23]">
+              عائلتا العروسين
+            </h2>
+            <div class="gold-line center my-5"></div>
+          </div>
+
+          <div class="families-grid flex flex-wrap items-center justify-center gap-6 md:gap-10">
+            <!-- كارت العريس -->
+            <div class="family-card flex-1 min-w-[260px] max-w-sm text-center p-8 md:p-10 border border-[#9c7444]/30 bg-white/50 backdrop-blur-sm rounded-lg shadow-sm hover:border-[#9c7444] transition-all duration-300">
+              <p class="family-role text-xs tracking-widest text-[#9c7444] uppercase mb-3 font-semibold">
+                العريس
+              </p>
+              <!-- # تعديل هنا: اسم عائلة العريس -->
+              <h3 class="family-names text-3xl md:text-4xl font-normal text-[#581c23] leading-snug">
+                عائلة آل مش عارف 
+              </h3>
+            </div>
+
+            <div class="family-amp text-3xl md:text-4xl text-[#9c7444] font-serif font-light px-2" aria-hidden="true">
+              و
+            </div>
+
+            <!-- كارت العروس -->
+            <div class="family-card flex-1 min-w-[260px] max-w-sm text-center p-8 md:p-10 border border-[#9c7444]/30 bg-white/50 backdrop-blur-sm rounded-lg shadow-sm hover:border-[#9c7444] transition-all duration-300">
+              <p class="family-role text-xs tracking-widest text-[#9c7444] uppercase mb-3 font-semibold">
+                العروس
+              </p>
+              <!-- # تعديل هنا: اسم عائلة العروس -->
+              <h3 class="family-names text-3xl md:text-4xl font-normal text-[#581c23] leading-snug">
+                عائلة آل مش عارف بردو
+              </h3>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COUNTDOWN SECTION -->
+      <section data-einvite-section="countdown" class="ev-countdown bg-[#581c23] py-20 px-6 text-center relative overflow-hidden">
+        <div class="countdown-inner max-w-4xl mx-auto relative z-10">
+          <!-- # تعديل هنا: عنوان العد التنازلي -->
+          <p class="countdown-title text-xl md:text-2xl font-light italic text-[var(--gold-light)] tracking-wider mb-8">
+            نعد اللحظات حتى نلقاكم
+          </p>
+
+          <div class="countdown-grid grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto">
+            <div class="cd-unit p-6 md:p-8 bg-white/5 rounded-lg border border-[var(--gold)]/30 backdrop-blur-sm flex flex-col items-center gap-2">
+              <div id="cd-days" class="cd-num text-4xl sm:text-5xl md:text-6xl font-light text-[var(--gold)]">00</div>
+              <div class="cd-label text-xs sm:text-sm tracking-widest text-white/80 font-light uppercase">أيام</div>
+            </div>
+
+            <div class="cd-unit p-6 md:p-8 bg-white/5 rounded-lg border border-[var(--gold)]/30 backdrop-blur-sm flex flex-col items-center gap-2">
+              <div id="cd-hours" class="cd-num text-4xl sm:text-5xl md:text-6xl font-light text-[var(--gold)]">00</div>
+              <div class="cd-label text-xs sm:text-sm tracking-widest text-white/80 font-light uppercase">ساعات</div>
+            </div>
+
+            <div class="cd-unit p-6 md:p-8 bg-white/5 rounded-lg border border-[var(--gold)]/30 backdrop-blur-sm flex flex-col items-center gap-2">
+              <div id="cd-minutes" class="cd-num text-4xl sm:text-5xl md:text-6xl font-light text-[var(--gold)]">00</div>
+              <div class="cd-label text-xs sm:text-sm tracking-widest text-white/80 font-light uppercase">دقائق</div>
+            </div>
+
+            <div class="cd-unit p-6 md:p-8 bg-white/5 rounded-lg border border-[var(--gold)]/30 backdrop-blur-sm flex flex-col items-center gap-2">
+              <div id="cd-seconds" class="cd-num text-4xl sm:text-5xl md:text-6xl font-light text-[var(--gold)]">00</div>
+              <div class="cd-label text-xs sm:text-sm tracking-widest text-white/80 font-light uppercase">ثواني</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY SECTION -->
+      <div class="ev-scheme ev-scheme--secondary bg-[#EDE5D8] py-24 px-6 text-[#581c23]">
+        <section data-einvite-section="story" class="ev-story max-w-4xl mx-auto">
+          <div class="story-header text-center max-w-xl mx-auto mb-16">
+            <p class="section-label text-sm tracking-[0.3em] uppercase text-[#9c7444] mb-2">
+              كيف بدأت
+            </p>
+            <h2 class="section-title text-4xl md:text-5xl font-light text-[#581c23]">
+              قصتنا
+            </h2>
+            <div class="gold-line center my-5"></div>
+          </div>
+
+          <div class="timeline relative space-y-12 before:absolute before:right-1/2 before:translate-x-1/2 before:top-0 before:bottom-0 before:w-[1px] before:bg-gradient-to-b before:from-transparent before:via-[#9c7444]/40 before:to-transparent">
+            <!-- Event 1 -->
+            <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative">
+              <div class="tl-content text-right md:text-left bg-white/60 p-6 md:p-8 rounded-xl border border-[#9c7444]/20 shadow-sm">
+                <!-- # تعديل هنا: عنوان الحدث الأول -->
+                <h3 class="text-2xl font-light italic text-[#581c23] mb-3">اللقاء الأول</h3>
+                <!-- # تعديل هنا: وصف الحدث الأول -->
+                <p class="text-lg leading-relaxed text-[#581c23]/80 font-light">مش عارف.</p>
+              </div>
+              <div class="hidden md:flex justify-center items-center">
+                <div class="w-12 h-12 rounded-full bg-[#EDE5D8] border-2 border-[#9c7444] flex items-center justify-center font-serif text-xl italic text-[#9c7444] z-10 shadow-md">
+                  ١
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative">
+              <div class="hidden md:flex justify-center items-center order-2 md:order-1">
+                <div class="w-12 h-12 rounded-full bg-[#EDE5D8] border-2 border-[#9c7444] flex items-center justify-center font-serif text-xl italic text-[#9c7444] z-10 shadow-md">
+                  ٢
+                </div>
+              </div>
+              <div class="tl-content text-right bg-white/60 p-6 md:p-8 rounded-xl border border-[#9c7444]/20 shadow-sm order-1 md:order-2">
+                <!-- # تعديل هنا: عنوان الحدث الثاني -->
+                <h3 class="text-2xl font-light italic text-[#581c23] mb-3">الخطوبة</h3>
+                <!-- # تعديل هنا: وصف الحدث الثاني -->
+                <p class="text-lg leading-relaxed text-[#581c23]/80 font-light">مش عارف امتى او حصلت ازاي .</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- DETAILS SECTION -->
+      <section data-einvite-section="details" class="ev-details bg-[#581c23] py-24 px-6 text-white relative">
+        <div class="details-header text-center mb-16">
+          <p class="section-label text-sm tracking-[0.3em] uppercase text-[var(--gold-light)] mb-2">
+            التفاصيل
+          </p>
+          <h2 class="section-title text-4xl md:text-5xl font-light text-white">
+            كل ما يهمكم
+          </h2>
+          <div class="gold-line center my-5"></div>
+        </div>
+
+        <div class="details-grid max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- الموعد -->
+          <div class="detail-card bg-white/5 p-8 text-center rounded-xl border border-[var(--gold)]/30 backdrop-blur-sm hover:border-[var(--gold)] transition-all duration-300">
+            <div class="detail-icon w-14 h-14 mx-auto mb-6 rounded-full border border-[var(--gold)]/40 flex items-center justify-center text-[var(--gold)] bg-black/10">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-xl font-light italic text-[var(--gold-light)] mb-3">الموعد</h3>
+            <!-- # تعديل هنا: التاريخ والوقت -->
+            <span class="detail-primary text-2xl font-light text-white block">15/01/2027 · 7:30 م</span>
+          </div>
+
+          <!-- المكان -->
+          <div class="detail-card bg-white/5 p-8 text-center rounded-xl border border-[var(--gold)]/30 backdrop-blur-sm hover:border-[var(--gold)] transition-all duration-300">
+            <div class="detail-icon w-14 h-14 mx-auto mb-6 rounded-full border border-[var(--gold)]/40 flex items-center justify-center text-[var(--gold)] bg-black/10">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-xl font-light italic text-[var(--gold-light)] mb-3">المكان</h3>
+            <!-- # تعديل هنا: اسم القاعة -->
+            <span class="detail-primary text-2xl font-light text-white block mb-1">قاعة في المعادي (مش فاكر اسمها )</span>
+            <!-- # تعديل هنا: العنوان -->
+            <p class="text-sm text-white/80 font-light">في مصر ان شاء الله </p>
+          </div>
+
+          <!-- اللباس -->
+          <div class="detail-card bg-white/5 p-8 text-center rounded-xl border border-[var(--gold)]/30 backdrop-blur-sm hover:border-[var(--gold)] transition-all duration-300">
+            <div class="detail-icon w-14 h-14 mx-auto mb-6 rounded-full border border-[var(--gold)]/40 flex items-center justify-center text-[var(--gold)] bg-black/10">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h3 class="text-xl font-light italic text-[var(--gold-light)] mb-3">اللباس</h3>
+            <!-- # تعديل هنا: اللباس المطلـوب -->
+            <span class="detail-primary text-2xl font-light text-white block">فستان تقريبا </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAP SECTION -->
+      <div class="ev-scheme ev-scheme--secondary bg-[#EDE5D8] py-20 px-6 text-[#581c23]">
+        <section data-einvite-section="map" class="ev-map max-w-4xl mx-auto">
+          <div class="map-header text-center mb-12">
+            <p class="section-label text-sm tracking-[0.3em] uppercase text-[#9c7444] mb-2">الموقع</p>
+            <h2 class="section-title text-4xl md:text-5xl font-light text-[#581c23]">كيف تصلون إلينا</h2>
+            <div class="gold-line center my-5"></div>
+          </div>
+
+          <div class="map-row bg-white/60 border border-[#9c7444]/30 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+            <div class="flex items-center gap-4 text-right">
+              <div class="w-12 h-12 rounded-full border border-[#9c7444]/40 flex items-center justify-center text-[#9c7444] bg-[#9c7444]/10 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <!-- # تعديل هنا: العنوان الرئيسي للوصول -->
+                <h3 class="text-2xl font-light italic text-[#581c23]">الوصول للقاعة</h3>
+                <!-- # تعديل هنا: الوصف المختصر للموقع -->
+                <p class="text-sm text-[#581c23]/70 font-light mt-1">في المعادي في ميدان مؤمن جنب قهوة خلول</p>
+              </div>
+            </div>
+
+            <!-- # تعديل هنا: رابط الخريطة -->
+            <a
+              href="https://maps.google.com/?q=24.6905,46.6853"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-directions inline-flex items-center gap-2 text-sm tracking-widest uppercase text-[#581c23] px-6 py-3 border border-[#9c7444] rounded-xl hover:bg-[#9c7444] hover:text-white transition-all duration-300 font-medium shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              الاتجاهات
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- AGENDA SECTION -->
+      <section data-einvite-section="agenda" class="ev-agenda bg-[#581c23] py-24 px-6 text-white relative overflow-hidden">
+        <div class="agenda-header text-center max-w-xl mx-auto mb-16 relative z-10">
+          <p class="section-label text-sm tracking-[0.3em] uppercase text-[var(--gold-light)] mb-2">البرنامج</p>
+          <h2 class="section-title text-4xl md:text-5xl font-light text-white">برنامج الحفل</h2>
+          <div class="gold-line center my-5"></div>
+        </div>
+
+        <div class="agenda-list max-w-2xl mx-auto relative z-10 space-y-8">
+          <!-- الفقرة الأولى -->
+          <div class="agenda-item grid grid-cols-3 items-center gap-4 py-4 border-b border-[var(--gold)]/20">
+            <!-- # تعديل هنا: الوقت -->
+            <div class="agenda-time font-serif italic text-xl md:text-2xl text-[var(--gold)] text-right dir-ltr">7:30 PM</div>
+            <div class="agenda-marker w-3 h-3 border border-[var(--gold)] bg-[#581c23] rotate-45 mx-auto"></div>
+            <!-- # تعديل هنا: اسم الفقرة -->
+            <div class="agenda-label text-lg md:text-xl font-light text-white text-left font-serif">استقبال الضيوف</div>
+          </div>
+
+          <!-- الفقرة الثانية -->
+          <div class="agenda-item grid grid-cols-3 items-center gap-4 py-4 border-b border-[var(--gold)]/20">
+            <!-- # تعديل هنا: الوقت -->
+            <div class="agenda-time font-serif italic text-xl md:text-2xl text-[var(--gold)] text-right dir-ltr">8:30 PM</div>
+            <div class="agenda-marker w-3 h-3 border border-[var(--gold)] bg-[#581c23] rotate-45 mx-auto"></div>
+            <!-- # تعديل هنا: اسم الفقرة -->
+            <div class="agenda-label text-lg md:text-xl font-light text-white text-left font-serif">الزفة</div>
+          </div>
+
+          <!-- الفقرة الثالثة -->
+          <div class="agenda-item grid grid-cols-3 items-center gap-4 py-4 border-b border-[var(--gold)]/20 last:border-none">
+            <!-- # تعديل هنا: الوقت -->
+            <div class="agenda-time font-serif italic text-xl md:text-2xl text-[var(--gold)] text-right dir-ltr">10:30 PM</div>
+            <div class="agenda-marker w-3 h-3 border border-[var(--gold)] bg-[#581c23] rotate-45 mx-auto"></div>
+            <!-- # تعديل هنا: اسم الفقرة -->
+            <div class="agenda-label text-lg md:text-xl font-light text-white text-left font-serif">العشاء</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <div class="ev-scheme ev-scheme--secondary bg-[#EDE5D8] py-20 px-6 text-[#581c23]">
+        <section data-einvite-section="faq" class="ev-faq max-w-3xl mx-auto">
+          <div class="faq-header text-center mb-12">
+            <p class="section-label text-sm tracking-[0.3em] uppercase text-[#9c7444] mb-2">تهمكم معرفته</p>
+            <h2 class="section-title text-4xl md:text-5xl font-light text-[#581c23]">الأسئلة الشائعة</h2>
+            <div class="gold-line center my-5"></div>
+          </div>
+
+          <div class="faq-list space-y-4">
+            <!-- السؤال الأول -->
+            <div class="faq-item border border-[#9c7444]/30 bg-white/60 rounded-xl overflow-hidden transition-all duration-300">
+              <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-right font-serif text-xl text-[#581c23] hover:bg-[#9c7444]/5 transition-colors cursor-pointer">
+                <!-- # تعديل هنا: السؤال -->
+                <span>هل يتوفر موقف سيارات؟</span>
+                <svg class="faq-icon w-5 h-5 text-[#9c7444] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <!-- # تعديل هنا: الإجابة -->
+              <div class="faq-answer hidden px-6 pb-6 pt-1 text-base text-[#581c23]/80 font-light border-t border-[#9c7444]/10 leading-relaxed">
+                نعم، يتوفر مواقف مجانية مع خدمة صف السيارات.
+              </div>
+            </div>
+
+            <!-- السؤال الثاني -->
+            <div class="faq-item border border-[#9c7444]/30 bg-white/60 rounded-xl overflow-hidden transition-all duration-300">
+              <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-right font-serif text-xl text-[#581c23] hover:bg-[#9c7444]/5 transition-colors cursor-pointer">
+                <!-- # تعديل هنا: السؤال -->
+                <span>هل يمكن اصطحاب الأطفال؟</span>
+                <svg class="faq-icon w-5 h-5 text-[#9c7444] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <!-- # تعديل هنا: الإجابة -->
+              <div class="faq-answer hidden px-6 pb-6 pt-1 text-base text-[#581c23]/80 font-light border-t border-[#9c7444]/10 leading-relaxed">
+                نسعد بحضور العائلة كاملة.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RSVP SECTION -->
+      <section data-einvite-section="rsvp" class="ev-rsvp bg-[#581c23] py-24 px-6 text-white relative overflow-hidden">
+        <div class="rsvp-inner max-w-2xl mx-auto text-center relative z-10">
+          <p class="section-label text-sm tracking-[0.3em] uppercase text-[var(--gold-light)] mb-2">شاركونا</p>
+          <h2 class="section-title text-4xl md:text-5xl font-light text-white mb-3">تأكيد الحضور</h2>
+          <div class="gold-line center my-4"></div>
+
+          <!-- # تعديل هنا: الملاحظة -->
+          <p class="rsvp-note text-lg text-white/80 font-light mb-10">
+            نرجو تأكيد حضوركم قبل أسبوع من الحفل
+          </p>
+
+          <!-- RSVP Success Yes -->
+          <div id="rsvp-success-yes" class="hidden rsvp-success bg-white/10 backdrop-blur-md p-10 rounded-2xl border border-[var(--gold)]/40 text-center animate-fade-in">
+            <div class="w-16 h-16 rounded-full border-2 border-[var(--gold)] mx-auto mb-6 flex items-center justify-center text-[var(--gold)] bg-black/20">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="text-3xl font-light italic text-white mb-3 font-serif">شكراً لكم</h3>
+            <p class="text-lg text-white/90 font-light mb-8">تم استلام ردكم، نلقاكم قريباً في حفل زفاف إيمان وكريم</p>
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%82%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D9%88%D9%83%D8%B1%D9%8A%D9%85&dates=20270115T193000/20270115T233000&location=%D9%82%D8%A7%D8%B9%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 text-sm tracking-widest uppercase text-[var(--gold)] px-6 py-3.5 border border-[var(--gold)]/50 rounded-xl hover:bg-[var(--gold)] hover:text-[#581c23] transition-all duration-300 font-medium"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              أضيفوها إلى تقويمكم
+            </a>
+          </div>
+
+          <!-- RSVP Success No -->
+          <div id="rsvp-success-no" class="hidden rsvp-success bg-white/10 backdrop-blur-md p-10 rounded-2xl border border-[var(--gold)]/40 text-center animate-fade-in">
+            <div class="w-16 h-16 rounded-full border-2 border-[var(--gold)] mx-auto mb-6 flex items-center justify-center text-[var(--gold)] bg-black/20">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h3 class="text-3xl font-light italic text-white mb-3 font-serif">شكرًا لإعلامنا</h3>
+            <p class="text-lg text-white/90 font-light">نأمل أن نراكم في المناسبات القادمة بإذن الله.</p>
+          </div>
+
+          <!-- RSVP Form -->
+          <form id="rsvp-form" class="rsvp-form bg-white/5 backdrop-blur-md p-8 md:p-10 rounded-2xl border border-white/15 text-right space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="form-group flex flex-col gap-2">
+                <label for="rsvp-name" class="text-xs uppercase tracking-widest text-[var(--gold)] font-medium">الاسم</label>
+                <input
+                  type="text"
+                  id="rsvp-name"
+                  required
+                  placeholder="اسمكم الكريم"
+                  class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-[var(--gold)] focus:bg-white/15 transition-all text-base"
+                />
+              </div>
+
+              <div class="form-group flex flex-col gap-2">
+                <label for="rsvp-phone" class="text-xs uppercase tracking-widest text-[var(--gold)] font-medium">رقم الجوال</label>
+                <div class="flex gap-2 dir-ltr">
+                  <select id="rsvp-country-code" class="bg-white/10 border border-white/20 rounded-xl px-3 py-3 text-white focus:outline-none focus:border-[var(--gold)] text-sm shrink-0">
+                    <option value="+966" class="bg-[#3d141e] text-white">+966</option>
+                    <option value="+971" class="bg-[#3d141e] text-white">+971</option>
+                    <option value="+965" class="bg-[#3d141e] text-white">+965</option>
+                    <option value="+974" class="bg-[#3d141e] text-white">+974</option>
+                    <option value="+973" class="bg-[#3d141e] text-white">+973</option>
+                    <option value="+968" class="bg-[#3d141e] text-white">+968</option>
+                    <option value="+20" class="bg-[#3d141e] text-white">+20</option>
+                    <option value="+962" class="bg-[#3d141e] text-white">+962</option>
+                  </select>
+                  <input
+                    type="tel"
+                    id="rsvp-phone"
+                    required
+                    placeholder="5x xxx xxxx"
+                    class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-[var(--gold)] focus:bg-white/15 transition-all text-base text-right dir-rtl"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group flex flex-col gap-2">
+              <label class="text-xs uppercase tracking-widest text-[var(--gold)] font-medium">الحضور</label>
+              <div class="grid grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  id="attending-yes"
+                  class="p-4 rounded-xl border text-sm font-medium transition-all cursor-pointer bg-[var(--gold)] text-[#581c23] border-[var(--gold)] font-semibold shadow-md"
+                >
+                  سأحضر بكل سرور
+                </button>
+                <button
+                  type="button"
+                  id="attending-no"
+                  class="p-4 rounded-xl border text-sm font-medium transition-all cursor-pointer border-white/20 text-white hover:bg-white/10"
+                >
+                  أعتذر عن الحضور
+                </button>
+              </div>
+            </div>
+
+            <div id="party-group" class="form-group flex flex-col gap-2">
+              <label for="rsvp-party" class="text-xs uppercase tracking-widest text-[var(--gold)] font-medium">عدد الأشخاص</label>
+              <select
+                id="rsvp-party"
+                class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[var(--gold)] text-base cursor-pointer"
+              >
+                <option value="1" class="bg-[#3d141e] text-white">1</option>
+                <option value="2" class="bg-[#3d141e] text-white">2</option>
+                <option value="3" class="bg-[#3d141e] text-white">3</option>
+                <option value="4" class="bg-[#3d141e] text-white">4</option>
+                <option value="5" class="bg-[#3d141e] text-white">5</option>
+              </select>
+            </div>
+
+            <div class="form-group flex flex-col gap-2">
+              <label for="rsvp-message" class="text-xs uppercase tracking-widest text-[var(--gold)] font-medium">كلمة للعروسين</label>
+              <textarea
+                id="rsvp-message"
+                placeholder="شاركونا تمنياتكم وكلماتكم الجميلة لإيمان وكريم…"
+                rows="3"
+                class="w-full bg-white/10 border border-white/20 rounded-xl p-4 text-white placeholder-white/40 focus:outline-none focus:border-[var(--gold)] focus:bg-white/15 transition-all text-base resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-4 bg-[var(--gold)] text-[#581c23] font-semibold text-base uppercase tracking-widest rounded-xl hover:bg-[var(--gold-light)] transition-all duration-300 shadow-lg cursor-pointer mt-4"
+            >
+              إرسال التأكيد
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <div class="ev-scheme ev-scheme--secondary bg-[#EDE5D8] py-20 px-6 text-[#581c23] text-center border-t border-[#9c7444]/20 relative">
+      <footer data-einvite-section="footer" class="ev-footer max-w-xl mx-auto space-y-6">
+        <!-- # تعديل هنا: العبارة الختامية -->
+        <p class="footer-message text-xl italic font-serif text-[#581c23]/90 leading-relaxed">
+          نتشرف بحضوركم لمشاركتنا فرحتنا
+        </p>
+
+        <!-- # تعديل هنا: الشعار الختامي -->
+        <div class="footer-monogram text-5xl md:text-6xl font-light font-serif text-[#581c23] my-4">
+          إ<span class="footer-monogram-amp text-2xl italic mx-1 opacity-80">و</span>ك
+        </div>
+
+        <!-- # تعديل هنا: التاريخ الختامي -->
+        <p class="footer-date text-sm tracking-[0.3em] uppercase text-[#9c7444] font-medium">
+          15/01/2027
+        </p>
+      </footer>
+    </div>
+
+    <!-- QUICK NAV DRAWER -->
+    <div class="fixed bottom-6 left-6 z-[9000] dir-rtl">
+      <div id="quick-nav-menu" class="hidden flex flex-col gap-2 mb-3 animate-fade-in items-start">
+        <button type="button" data-target="hero" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>البداية</span>
+        </button>
+        <button type="button" data-target="families" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>العائلتان</span>
+        </button>
+        <button type="button" data-target="countdown" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>العد التنازلي</span>
+        </button>
+        <button type="button" data-target="story" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>قصتنا</span>
+        </button>
+        <button type="button" data-target="details" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>التفاصيل</span>
+        </button>
+        <button type="button" data-target="agenda" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          <span>البرنامج</span>
+        </button>
+        <button type="button" data-target="faq" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>الأسئلة الشائعة</span>
+        </button>
+        <button type="button" data-target="rsvp" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>تأكيد الحضور</span>
+        </button>
+        <button type="button" data-target="footer" class="flex items-center gap-2.5 bg-black/80 backdrop-blur-md text-white border border-white/20 rounded-full px-4 py-2 text-xs font-medium hover:bg-black/95 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+          <svg class="w-4 h-4 text-[var(--gold)]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span>الختام</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="quick-nav-toggle"
+        aria-label="التنقل السريع"
+        class="w-12 h-12 rounded-full border border-white/20 bg-black/80 backdrop-blur-md flex items-center justify-center text-white hover:bg-black/95 transition-all shadow-xl cursor-pointer"
+      >
+        <svg id="qn-icon-grid" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <svg id="qn-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Script JS -->
+    <script src="./script.js"></script>
   </body>
 </html>
-
